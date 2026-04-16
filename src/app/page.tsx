@@ -195,10 +195,39 @@ export default function Home() {
                     className="object-cover w-full h-[400px]"
                   />
                 </div>
-                <div className="absolute -bottom-6 -right-6 bg-teal-600 text-white rounded-2xl p-6 shadow-xl">
-                  <div className="text-3xl font-bold">3+</div>
-                  <div className="text-sm opacity-90">Years of</div>
-                  <div className="text-sm opacity-90">Excellence</div>
+                <div className="grid grid-cols-3 gap-3 mt-3">
+                  <div className="rounded-xl overflow-hidden shadow-lg">
+                    <Image
+                      src="/images/dr-oshika-treatment-1.jpg"
+                      alt="Dr. Oshika performing treatment"
+                      width={200}
+                      height={200}
+                      className="object-cover w-full h-[140px]"
+                    />
+                  </div>
+                  <div className="rounded-xl overflow-hidden shadow-lg">
+                    <Image
+                      src="/images/dr-oshika-treatment-2.jpg"
+                      alt="Dental treatment in progress"
+                      width={200}
+                      height={200}
+                      className="object-cover w-full h-[140px]"
+                    />
+                  </div>
+                  <div className="rounded-xl overflow-hidden shadow-lg">
+                    <Image
+                      src="/images/dr-oshika-treatment-3.jpg"
+                      alt="Dental procedure by Dr. Oshika"
+                      width={200}
+                      height={200}
+                      className="object-cover w-full h-[140px]"
+                    />
+                  </div>
+                </div>
+                <div className="absolute top-4 right-4 bg-teal-600 text-white rounded-2xl p-4 shadow-xl">
+                  <div className="text-2xl font-bold">3+</div>
+                  <div className="text-xs opacity-90">Years of</div>
+                  <div className="text-xs opacity-90">Excellence</div>
                 </div>
               </div>
             </AnimateOnScroll>

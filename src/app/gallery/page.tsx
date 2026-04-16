@@ -1,29 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
-import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 
 const cases = [
   {
-    beforeSrc: "/images/gallery/before-1.svg",
-    afterSrc: "/images/gallery/after-1.svg",
-    label: "Teeth Whitening & Bleaching",
+    src: "/images/gallery/ba-case-1.jpg",
+    label: "Teeth Cleaning & Scaling",
   },
   {
-    beforeSrc: "/images/gallery/before-2.svg",
-    afterSrc: "/images/gallery/after-2.svg",
-    label: "Root Canal + Crown Restoration",
+    src: "/images/gallery/ba-case-2.jpg",
+    label: "Dental Cleaning — 1st Sitting Results",
   },
   {
-    beforeSrc: "/images/gallery/before-3.svg",
-    afterSrc: "/images/gallery/after-3.svg",
-    label: "Composite Restoration",
-  },
-  {
-    beforeSrc: "/images/gallery/before-4.svg",
-    afterSrc: "/images/gallery/after-4.svg",
-    label: "Smile Makeover",
+    src: "/images/gallery/ba-case-3.jpg",
+    label: "Teeth Cleaning & Polishing",
   },
 ];
 
@@ -55,33 +47,33 @@ export default function GalleryPage() {
           <AnimateOnScroll>
             <div className="bg-teal-50 rounded-2xl p-6 mb-12 text-center">
               <p className="text-teal-700 text-sm">
-                <strong>How to use:</strong> Drag the slider left or right on each image to compare 
-                the before and after results. All images are from actual cases (shared with patient consent).
+                Real before &amp; after results from actual dental procedures (shared with patient consent).
               </p>
             </div>
           </AnimateOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {cases.map((c, i) => (
-              <AnimateOnScroll key={c.label} delay={i * 0.1}>
-                <BeforeAfterSlider
-                  beforeSrc={c.beforeSrc}
-                  afterSrc={c.afterSrc}
-                  label={c.label}
-                />
-              </AnimateOnScroll>
-            ))}
+          <div className="max-w-5xl mx-auto">
+            <AnimateOnScroll>
+              <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+                <div className="grid grid-cols-3 gap-4">
+                  {cases.map((c) => (
+                    <div key={c.label} className="relative">
+                      <Image
+                        src={c.src}
+                        alt={c.label}
+                        width={400}
+                        height={500}
+                        className="w-full h-[500px] object-cover"
+                      />
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <h3 className="text-white text-sm font-semibold text-center">{c.label}</h3>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </AnimateOnScroll>
           </div>
-
-          {/* Placeholder notice */}
-          <AnimateOnScroll>
-            <div className="mt-12 bg-gray-100 rounded-2xl p-8 text-center">
-              <p className="text-gray-500 text-sm">
-                <strong>Note:</strong> These are placeholder images. Actual before &amp; after cases 
-                will be updated soon with real patient results (with consent).
-              </p>
-            </div>
-          </AnimateOnScroll>
         </div>
       </section>
 

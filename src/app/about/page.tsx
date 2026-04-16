@@ -107,6 +107,7 @@ export default function AboutPage() {
                     />
                   </div>
                 </div>
+
               </div>
             </AnimateOnScroll>
 
@@ -209,44 +210,80 @@ export default function AboutPage() {
 
       {/* Experience Timeline */}
       <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateOnScroll className="text-center mb-12">
             <h2 className="text-3xl font-bold text-dark">Professional Experience</h2>
           </AnimateOnScroll>
 
-          <div className="space-y-0">
-            {experience.map((exp, i) => (
-              <AnimateOnScroll key={exp.clinic} delay={i * 0.1}>
-                <div className="flex gap-6">
-                  {/* Timeline line */}
-                  <div className="flex flex-col items-center">
-                    <div
-                      className={`w-4 h-4 rounded-full flex-shrink-0 ${
-                        exp.current ? "bg-teal-600 ring-4 ring-teal-100" : "bg-teal-300"
-                      }`}
-                    />
-                    {i < experience.length - 1 && (
-                      <div className="w-0.5 h-full bg-teal-100 min-h-[60px]" />
-                    )}
-                  </div>
-
-                  {/* Content */}
-                  <div className="pb-8">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-semibold text-dark">{exp.role}</h3>
-                      {exp.current && (
-                        <span className="bg-teal-100 text-teal-700 text-xs px-2 py-0.5 rounded-full">
-                          Current
-                        </span>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            {/* Timeline */}
+            <div className="space-y-0">
+              {experience.map((exp, i) => (
+                <AnimateOnScroll key={exp.clinic} delay={i * 0.1}>
+                  <div className="flex gap-6">
+                    {/* Timeline line */}
+                    <div className="flex flex-col items-center">
+                      <div
+                        className={`w-4 h-4 rounded-full flex-shrink-0 ${
+                          exp.current ? "bg-teal-600 ring-4 ring-teal-100" : "bg-teal-300"
+                        }`}
+                      />
+                      {i < experience.length - 1 && (
+                        <div className="w-0.5 h-full bg-teal-100 min-h-[60px]" />
                       )}
                     </div>
-                    <p className="text-teal-600 font-medium text-sm">{exp.clinic}</p>
-                    <p className="text-gray-500 text-sm">{exp.location}</p>
-                    <p className="text-gray-400 text-xs mt-1">{exp.period}</p>
+
+                    {/* Content */}
+                    <div className="pb-8">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-semibold text-dark">{exp.role}</h3>
+                        {exp.current && (
+                          <span className="bg-teal-100 text-teal-700 text-xs px-2 py-0.5 rounded-full">
+                            Current
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-teal-600 font-medium text-sm">{exp.clinic}</p>
+                      <p className="text-gray-500 text-sm">{exp.location}</p>
+                      <p className="text-gray-400 text-xs mt-1">{exp.period}</p>
+                    </div>
                   </div>
+                </AnimateOnScroll>
+              ))}
+            </div>
+
+            {/* Treatment Images */}
+            <AnimateOnScroll delay={0.2}>
+              <div className="space-y-4">
+                <div className="rounded-xl overflow-hidden shadow-lg">
+                  <Image
+                    src="/images/dr-oshika-treatment-1.jpg"
+                    alt="Dr. Oshika performing treatment"
+                    width={500}
+                    height={350}
+                    className="object-cover w-full h-[220px]"
+                  />
                 </div>
-              </AnimateOnScroll>
-            ))}
+                <div className="rounded-xl overflow-hidden shadow-lg">
+                  <Image
+                    src="/images/dr-oshika-treatment-2.jpg"
+                    alt="Dental treatment in progress"
+                    width={500}
+                    height={350}
+                    className="object-cover w-full h-[220px]"
+                  />
+                </div>
+                <div className="rounded-xl overflow-hidden shadow-lg">
+                  <Image
+                    src="/images/dr-oshika-treatment-3.jpg"
+                    alt="Dental procedure by Dr. Oshika"
+                    width={500}
+                    height={350}
+                    className="object-cover w-full h-[220px]"
+                  />
+                </div>
+              </div>
+            </AnimateOnScroll>
           </div>
         </div>
       </section>
