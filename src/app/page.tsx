@@ -55,7 +55,7 @@ export default function Home() {
               transition={{ duration: 0.8 }}
             >
               <span className="inline-block bg-teal-100 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-6">
-                BDS — Dental Surgeon
+                Dental Surgeon
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-dark leading-tight">
                 Your Smile,{" "}
@@ -91,7 +91,7 @@ export default function Home() {
                   <div className="text-sm text-gray-500 mt-1">Happy Patients</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-teal-600">6+</div>
+                  <div className="text-3xl font-bold text-teal-600">4+</div>
                   <div className="text-sm text-gray-500 mt-1">Clinics Worked</div>
                 </div>
               </div>

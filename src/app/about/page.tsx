@@ -20,12 +20,6 @@ const experience = [
     period: "May 2025 – Jan 2026",
   },
   {
-    role: "Dentist",
-    clinic: "Prashad Dental Clinic",
-    location: "Ballia, Uttar Pradesh",
-    period: "Oct 2024 – Feb 2025",
-  },
-  {
     role: "Consultant Doctor",
     clinic: "Ryan Skin & Hair Transplant Clinic",
     location: "Pitampura, New Delhi",
@@ -130,7 +124,7 @@ export default function AboutPage() {
                     she has built a reputation for gentle and thorough dental care.
                   </p>
                   <p>
-                    With experience across 6+ clinics in Delhi NCR and Uttar Pradesh, Dr. Oshika has 
+                    With experience across multiple clinics in Delhi NCR, Dr. Oshika has 
                     developed comprehensive skills in root canal treatment, restorative dentistry, 
                     cosmetic procedures, and pediatric dental care. She is well-versed with advanced 
                     techniques including LASER-assisted procedures.
