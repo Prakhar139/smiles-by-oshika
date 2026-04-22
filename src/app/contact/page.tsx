@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { FaInstagram, FaLinkedinIn, FaFacebookF, FaPaperPlane } from "react-icons/fa";
 
 export default function ContactPage() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -34,14 +36,13 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateOnScroll className="text-center">
             <span className="inline-block bg-teal-100 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-              Contact
+              {t("contact_badge")}
             </span>
             <h1 className="text-4xl sm:text-5xl font-bold text-dark">
-              Book a <span className="text-teal-600">Consultation</span>
+              {t("contact_title_1")} <span className="text-teal-600">{t("contact_title_2")}</span>
             </h1>
             <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
-              Fill in your details below and Dr. Oshika will personally reach out to you 
-              to discuss your dental concerns.
+              {t("contact_subtitle")}
             </p>
           </AnimateOnScroll>
         </div>
@@ -58,10 +59,9 @@ export default function ContactPage() {
                   <div className="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-6">
                     <FaPaperPlane className="text-teal-600 text-3xl" />
                   </div>
-                  <h3 className="text-2xl font-bold text-dark">Thank You!</h3>
+                  <h3 className="text-2xl font-bold text-dark">{t("form_thank_you_title")}</h3>
                   <p className="mt-4 text-gray-500 max-w-md mx-auto">
-                    Your details have been received. Dr. Oshika will reach out to you shortly 
-                    to discuss your dental concerns.
+                    {t("form_thank_you_message")}
                   </p>
                   <button
                     onClick={() => {
@@ -70,20 +70,20 @@ export default function ContactPage() {
                     }}
                     className="mt-6 text-teal-600 font-semibold hover:text-teal-500 transition-colors"
                   >
-                    Submit Another Inquiry
+                    {t("form_submit_another")}
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="bg-gray-100 rounded-3xl p-8 sm:p-10">
-                  <h2 className="text-2xl font-bold text-dark mb-2">Send Your Details</h2>
+                  <h2 className="text-2xl font-bold text-dark mb-2">{t("form_title")}</h2>
                   <p className="text-gray-500 text-sm mb-8">
-                    Dr. Oshika will review your inquiry and get back to you within 24 hours.
+                    {t("form_subtitle")}
                   </p>
 
                   <div className="space-y-5">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-dark mb-1.5">
-                        Full Name *
+                        {t("form_label_name")}
                       </label>
                       <input
                         type="text"
@@ -93,14 +93,14 @@ export default function ContactPage() {
                         onChange={handleChange}
                         required
                         className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-100 outline-none transition-all"
-                        placeholder="Enter your full name"
+                        placeholder={t("form_placeholder_name")}
                       />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label htmlFor="phone" className="block text-sm font-medium text-dark mb-1.5">
-                          Phone Number *
+                          {t("form_label_phone")}
                         </label>
                         <input
                           type="tel"
@@ -110,12 +110,12 @@ export default function ContactPage() {
                           onChange={handleChange}
                           required
                           className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-100 outline-none transition-all"
-                          placeholder="+91 XXXXX XXXXX"
+                          placeholder={t("form_placeholder_phone")}
                         />
                       </div>
                       <div>
                         <label htmlFor="email" className="block text-sm font-medium text-dark mb-1.5">
-                          Email Address
+                          {t("form_label_email")}
                         </label>
                         <input
                           type="email"
@@ -124,14 +124,14 @@ export default function ContactPage() {
                           value={formData.email}
                           onChange={handleChange}
                           className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-100 outline-none transition-all"
-                          placeholder="your@email.com"
+                          placeholder={t("form_placeholder_email")}
                         />
                       </div>
                     </div>
 
                     <div>
                       <label htmlFor="concern" className="block text-sm font-medium text-dark mb-1.5">
-                        Dental Concern *
+                        {t("form_label_concern")}
                       </label>
                       <select
                         id="concern"
@@ -141,23 +141,23 @@ export default function ContactPage() {
                         required
                         className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-100 outline-none transition-all text-gray-600"
                       >
-                        <option value="">Select your concern</option>
-                        <option value="toothache">Toothache / Pain</option>
-                        <option value="rct">Root Canal Treatment</option>
-                        <option value="cleaning">Teeth Cleaning</option>
-                        <option value="whitening">Teeth Whitening / Bleaching</option>
-                        <option value="extraction">Tooth Extraction</option>
-                        <option value="cosmetic">Cosmetic / Esthetic Dentistry</option>
-                        <option value="restoration">Fillings / Restoration</option>
-                        <option value="kids">Kids Dental Care</option>
-                        <option value="consultation">General Consultation</option>
-                        <option value="other">Other</option>
+                        <option value="">{t("form_placeholder_concern")}</option>
+                        <option value="toothache">{t("form_concern_toothache")}</option>
+                        <option value="rct">{t("form_concern_rct")}</option>
+                        <option value="cleaning">{t("form_concern_cleaning")}</option>
+                        <option value="whitening">{t("form_concern_whitening")}</option>
+                        <option value="extraction">{t("form_concern_extraction")}</option>
+                        <option value="cosmetic">{t("form_concern_cosmetic")}</option>
+                        <option value="restoration">{t("form_concern_restoration")}</option>
+                        <option value="kids">{t("form_concern_kids")}</option>
+                        <option value="consultation">{t("form_concern_consultation")}</option>
+                        <option value="other">{t("form_concern_other")}</option>
                       </select>
                     </div>
 
                     <div>
                       <label htmlFor="message" className="block text-sm font-medium text-dark mb-1.5">
-                        Additional Details
+                        {t("form_label_details")}
                       </label>
                       <textarea
                         id="message"
@@ -166,7 +166,7 @@ export default function ContactPage() {
                         onChange={handleChange}
                         rows={4}
                         className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-100 outline-none transition-all resize-none"
-                        placeholder="Tell us more about your dental concern..."
+                        placeholder={t("form_placeholder_details")}
                       />
                     </div>
                   </div>
@@ -176,11 +176,11 @@ export default function ContactPage() {
                     className="mt-6 w-full bg-teal-600 text-white py-3.5 rounded-full font-semibold hover:bg-teal-500 transition-colors duration-200 shadow-lg shadow-teal-200 flex items-center justify-center gap-2"
                   >
                     <FaPaperPlane />
-                    Send My Details
+                    {t("form_submit_btn")}
                   </button>
 
                   <p className="mt-4 text-xs text-gray-400 text-center">
-                    Your information is safe with us. We never share your details with third parties.
+                    {t("form_privacy_note")}
                   </p>
                 </form>
               )}
@@ -191,19 +191,19 @@ export default function ContactPage() {
               <div className="space-y-6">
                 {/* How it works */}
                 <div className="bg-teal-50 rounded-2xl p-6">
-                  <h3 className="font-bold text-dark text-lg mb-4">How It Works</h3>
+                  <h3 className="font-bold text-dark text-lg mb-4">{t("how_it_works_title")}</h3>
                   <div className="space-y-4">
                     {[
-                      { step: "1", text: "Fill in the form with your details and dental concern" },
-                      { step: "2", text: "Dr. Oshika reviews your inquiry within 24 hours" },
-                      { step: "3", text: "She personally calls you to discuss your concern" },
-                      { step: "4", text: "Get a personalized treatment plan and guidance" },
+                      { step: "1", textKey: "how_step_1" },
+                      { step: "2", textKey: "how_step_2" },
+                      { step: "3", textKey: "how_step_3" },
+                      { step: "4", textKey: "how_step_4" },
                     ].map((item) => (
                       <div key={item.step} className="flex gap-3">
                         <div className="w-8 h-8 bg-teal-600 text-white rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold">
                           {item.step}
                         </div>
-                        <p className="text-gray-600 text-sm pt-1">{item.text}</p>
+                        <p className="text-gray-600 text-sm pt-1">{t(item.textKey)}</p>
                       </div>
                     ))}
                   </div>
@@ -211,18 +211,18 @@ export default function ContactPage() {
 
                 {/* Why choose */}
                 <div className="bg-white border border-gray-100 rounded-2xl p-6">
-                  <h3 className="font-bold text-dark text-lg mb-4">Why Choose Dr. Oshika?</h3>
+                  <h3 className="font-bold text-dark text-lg mb-4">{t("why_choose_title")}</h3>
                   <ul className="space-y-3">
                     {[
-                      "3+ years of clinical experience",
-                      "Gentle, patient-first approach",
-                      "Expert in Root Canal & Cosmetic Dentistry",
-                      "Great with anxious & pediatric patients",
-                      "Personalized treatment plans",
-                    ].map((item) => (
-                      <li key={item} className="flex items-start gap-2">
+                      "why_choose_1",
+                      "why_choose_2",
+                      "why_choose_3",
+                      "why_choose_4",
+                      "why_choose_5",
+                    ].map((key) => (
+                      <li key={key} className="flex items-start gap-2">
                         <span className="text-teal-600 mt-0.5">✓</span>
-                        <span className="text-gray-600 text-sm">{item}</span>
+                        <span className="text-gray-600 text-sm">{t(key)}</span>
                       </li>
                     ))}
                   </ul>
@@ -230,9 +230,9 @@ export default function ContactPage() {
 
                 {/* Social links */}
                 <div className="bg-dark rounded-2xl p-6 text-white">
-                  <h3 className="font-bold text-lg mb-2">Follow Dr. Oshika</h3>
+                  <h3 className="font-bold text-lg mb-2">{t("follow_title")}</h3>
                   <p className="text-gray-400 text-sm mb-4">
-                    Stay updated with dental tips and updates.
+                    {t("follow_subtitle")}
                   </p>
                   <div className="flex gap-3">
                     <a

@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", labelKey: "nav_home" },
+  { href: "/about", labelKey: "nav_about" },
+  { href: "/services", labelKey: "nav_services" },
+  { href: "/gallery", labelKey: "nav_gallery" },
+  { href: "/contact", labelKey: "nav_contact" },
 ];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+  const { t, lang, setLang } = useLanguage();
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
@@ -50,15 +52,45 @@ export default function Navbar() {
                     : "text-gray-600 hover:text-teal-600"
                 }`}
               >
-                {link.label}
+                {t(link.labelKey)}
               </Link>
             ))}
             <Link
               href="/contact"
               className="bg-teal-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-teal-500 transition-colors duration-200"
             >
-              Book a Consultation
+              {t("nav_book_consultation")}
             </Link>
+            <div className="flex items-center bg-gray-100 rounded-full p-0.5">
+              <button
+                onClick={() => setLang("en")}
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors duration-200 ${
+                  lang === "en" ? "bg-teal-600 text-white" : "text-gray-500 hover:text-gray-700"
+                }`}
+              >EN</button>
+              <button
+                onClick={() => setLang("hi")}
+                className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors duration-200 ${
+                  lang === "hi" ? "bg-teal-600 text-white" : "text-gray-500 hover:text-gray-700"
+                }`}
+              >हिं</button>
+            </div>
+          </div>
+
+          {/* Language Toggle (mobile) */}
+          <div className="flex md:hidden items-center bg-gray-100 rounded-full p-0.5 mr-2">
+            <button
+              onClick={() => setLang("en")}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors duration-200 ${
+                lang === "en" ? "bg-teal-600 text-white" : "text-gray-500"
+              }`}
+            >EN</button>
+            <button
+              onClick={() => setLang("hi")}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors duration-200 ${
+                lang === "hi" ? "bg-teal-600 text-white" : "text-gray-500"
+              }`}
+            >हिं</button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -102,7 +134,7 @@ export default function Navbar() {
                       : "text-gray-600 hover:bg-gray-50"
                   }`}
                 >
-                  {link.label}
+                  {t(link.labelKey)}
                 </Link>
               ))}
               <Link
@@ -110,7 +142,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="mx-4 mt-2 bg-teal-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold text-center hover:bg-teal-500"
               >
-                Book a Consultation
+                {t("nav_book_consultation")}
               </Link>
             </div>
           </div>

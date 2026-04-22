@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { motion } from "framer-motion";
 import {
   FaTooth,
@@ -15,34 +16,24 @@ import {
   FaQuoteLeft,
 } from "react-icons/fa";
 
-const services = [
-  { icon: FaTooth, title: "Root Canal Treatment", desc: "Expert RCT for both anterior and posterior teeth with minimal discomfort." },
-  { icon: FaSmile, title: "Teeth Cleaning & Bleaching", desc: "Professional cleaning and whitening for a brighter, healthier smile." },
-  { icon: FaMagic, title: "Cosmetic Dentistry", desc: "Esthetic restorations that blend seamlessly with your natural teeth." },
-  { icon: FaTeethOpen, title: "Tooth Extraction", desc: "Gentle, atraumatic extractions for a comfortable experience." },
-  { icon: FaChild, title: "Kids Dentistry", desc: "Friendly, patient care specially designed for children." },
-  { icon: FaHandHoldingMedical, title: "Patient Counselling", desc: "Personalized treatment planning and guidance for your dental health." },
+const serviceIcons = [FaTooth, FaSmile, FaMagic, FaTeethOpen, FaChild, FaHandHoldingMedical];
+const serviceKeys = [
+  { titleKey: "service_rct_title", descKey: "service_rct_desc" },
+  { titleKey: "service_cleaning_title", descKey: "service_cleaning_desc" },
+  { titleKey: "service_cosmetic_title", descKey: "service_cosmetic_desc" },
+  { titleKey: "service_extraction_title", descKey: "service_extraction_desc" },
+  { titleKey: "service_kids_title", descKey: "service_kids_desc" },
+  { titleKey: "service_counselling_title", descKey: "service_counselling_desc" },
 ];
 
-const testimonials = [
-  {
-    name: "Priya Sharma",
-    text: "Dr. Oshika made my root canal treatment completely painless. I was so anxious before, but she made me feel comfortable throughout. Highly recommend!",
-    rating: 5,
-  },
-  {
-    name: "Rajesh Kumar",
-    text: "Best dental experience I've ever had. The teeth cleaning was thorough and Dr. Oshika explained everything step by step. My smile has never looked better!",
-    rating: 5,
-  },
-  {
-    name: "Anita Gupta",
-    text: "My 6-year old was terrified of dentists, but Dr. Oshika handled her so gently. Now my daughter actually looks forward to dental visits!",
-    rating: 5,
-  },
+const testimonialKeys = [
+  { name: "Priya Sharma", textKey: "testimonial_priya", rating: 5 },
+  { name: "Rajesh Kumar", textKey: "testimonial_rajesh", rating: 5 },
+  { name: "Anita Gupta", textKey: "testimonial_anita", rating: 5 },
 ];
 
 export default function Home() {
+  const { t } = useLanguage();
   return (
     <>
       {/* Hero Section */}
@@ -55,15 +46,14 @@ export default function Home() {
               transition={{ duration: 0.8 }}
             >
               <span className="inline-block bg-teal-100 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-6">
-                Dental Surgeon
+                {t("hero_badge")}
               </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-dark leading-tight">
-                Your Smile,{" "}
-                <span className="text-teal-600">Our Passion</span>
+                {t("hero_title_1")}{" "}
+                <span className="text-teal-600">{t("hero_title_2")}</span>
               </h1>
               <p className="mt-6 text-lg text-gray-500 leading-relaxed max-w-lg">
-                Dr. Oshika Rai brings expertise, warmth, and a gentle touch to every dental visit. 
-                Quality care that puts your comfort first.
+                {t("hero_description")}
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
@@ -76,23 +66,23 @@ export default function Home() {
                   href="/services"
                   className="border-2 border-teal-600 text-teal-600 px-8 py-3.5 rounded-full font-semibold hover:bg-teal-50 transition-colors duration-200"
                 >
-                  View Services
+                  {t("hero_btn_services")}
                 </Link>
               </div>
 
               {/* Stats */}
               <div className="mt-12 grid grid-cols-3 gap-6">
                 <div>
-                  <div className="text-3xl font-bold text-teal-600">3+</div>
-                  <div className="text-sm text-gray-500 mt-1">Years Experience</div>
+                  <div className="text-3xl font-bold text-teal-600">{t("stat_years_number")}</div>
+                  <div className="text-sm text-gray-500 mt-1">{t("stat_years_label")}</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-teal-600">1000+</div>
-                  <div className="text-sm text-gray-500 mt-1">Happy Patients</div>
+                  <div className="text-3xl font-bold text-teal-600">{t("stat_patients_number")}</div>
+                  <div className="text-sm text-gray-500 mt-1">{t("stat_patients_label")}</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-teal-600">4+</div>
-                  <div className="text-sm text-gray-500 mt-1">Clinics Worked</div>
+                  <div className="text-3xl font-bold text-teal-600">{t("stat_clinics_number")}</div>
+                  <div className="text-sm text-gray-500 mt-1">{t("stat_clinics_label")}</div>
                 </div>
               </div>
             </motion.div>
@@ -122,8 +112,8 @@ export default function Home() {
                   <FaStar className="text-teal-600 text-xl" />
                 </div>
                 <div>
-                  <div className="font-bold text-dark">4.9 / 5.0</div>
-                  <div className="text-xs text-gray-500">Patient Rating</div>
+                  <div className="font-bold text-dark">{t("stat_rating_number")}</div>
+                  <div className="text-xs text-gray-500">{t("stat_rating_label")}</div>
                 </div>
               </div>
             </motion.div>
@@ -143,29 +133,31 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateOnScroll className="text-center mb-14">
             <span className="inline-block bg-teal-100 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-              Our Services
+              {t("services_badge")}
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-dark">
-              Comprehensive Dental Care
+              {t("services_title")}
             </h2>
             <p className="mt-4 text-gray-500 max-w-2xl mx-auto">
-              From routine checkups to advanced procedures, we provide a full range of dental services 
-              with a focus on your comfort.
+              {t("services_subtitle")}
             </p>
           </AnimateOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, i) => (
-              <AnimateOnScroll key={service.title} delay={i * 0.1}>
+            {serviceKeys.map((service, i) => {
+              const Icon = serviceIcons[i];
+              return (
+              <AnimateOnScroll key={service.titleKey} delay={i * 0.1}>
                 <div className="group p-6 rounded-2xl border border-gray-100 hover:border-teal-200 hover:shadow-lg hover:shadow-teal-50 transition-all duration-300">
                   <div className="w-14 h-14 bg-teal-50 rounded-xl flex items-center justify-center group-hover:bg-teal-100 transition-colors duration-300">
-                    <service.icon className="text-2xl text-teal-600" />
+                    <Icon className="text-2xl text-teal-600" />
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-dark">{service.title}</h3>
-                  <p className="mt-2 text-sm text-gray-500 leading-relaxed">{service.desc}</p>
+                  <h3 className="mt-4 text-lg font-semibold text-dark">{t(service.titleKey)}</h3>
+                  <p className="mt-2 text-sm text-gray-500 leading-relaxed">{t(service.descKey)}</p>
                 </div>
               </AnimateOnScroll>
-            ))}
+              );
+            })}
           </div>
 
           <AnimateOnScroll className="text-center mt-12">
@@ -226,32 +218,29 @@ export default function Home() {
                 </div>
                 <div className="absolute top-4 right-4 bg-teal-600 text-white rounded-2xl p-4 shadow-xl">
                   <div className="text-2xl font-bold">3+</div>
-                  <div className="text-xs opacity-90">Years of</div>
-                  <div className="text-xs opacity-90">Excellence</div>
+                  <div className="text-xs opacity-90">{t("about_years_label_1")}</div>
+                  <div className="text-xs opacity-90">{t("about_years_label_2")}</div>
                 </div>
               </div>
             </AnimateOnScroll>
 
             <AnimateOnScroll delay={0.2}>
               <span className="inline-block bg-teal-100 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-                About Dr. Oshika
+                {t("about_badge")}
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold text-dark">
-                Passionate About Your{" "}
-                <span className="text-teal-600">Dental Health</span>
+                {t("about_title_1")}{" "}
+                <span className="text-teal-600">{t("about_title_2")}</span>
               </h2>
               <p className="mt-4 text-gray-500 leading-relaxed">
-                Dr. Oshika Rai (BDS) is a dedicated dental professional with strong expertise in 
-                patient assessment, problem-solving, and establishing patient comfort as a priority. 
-                With experience across multiple clinics in Delhi NCR, she brings a unique blend of 
-                clinical skill and genuine care.
+                {t("about_preview_text")}
               </p>
               <ul className="mt-6 space-y-3">
                 {[
-                  "Bachelor of Dental Surgery (BDS)",
-                  "Expert in Root Canal Treatment",
-                  "Specialized in Cosmetic Dentistry",
-                  "Gentle approach with pediatric patients",
+                  t("about_bullet_bds"),
+                  t("about_bullet_rct"),
+                  t("about_bullet_cosmetic"),
+                  t("about_bullet_pediatric"),
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-gray-600">
                     <div className="w-6 h-6 bg-teal-100 rounded-full flex items-center justify-center flex-shrink-0">
@@ -265,7 +254,7 @@ export default function Home() {
                 href="/about"
                 className="inline-block mt-8 bg-teal-600 text-white px-8 py-3.5 rounded-full font-semibold hover:bg-teal-500 transition-colors duration-200"
               >
-                Know More About Dr. Oshika
+                {t("about_know_more")}
               </Link>
             </AnimateOnScroll>
           </div>
@@ -277,31 +266,31 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateOnScroll className="text-center mb-14">
             <span className="inline-block bg-teal-100 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-              Testimonials
+              {t("testimonials_badge")}
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-dark">
-              What Our Patients Say
+              {t("testimonials_title")}
             </h2>
           </AnimateOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, i) => (
-              <AnimateOnScroll key={t.name} delay={i * 0.15}>
+            {testimonialKeys.map((item, i) => (
+              <AnimateOnScroll key={item.name} delay={i * 0.15}>
                 <div className="bg-teal-50 rounded-2xl p-6 h-full flex flex-col">
                   <FaQuoteLeft className="text-teal-300 text-2xl mb-4" />
                   <p className="text-gray-600 text-sm leading-relaxed flex-1">
-                    {t.text}
+                    {t(item.textKey)}
                   </p>
                   <div className="mt-6 flex items-center gap-3">
                     <div className="w-10 h-10 bg-teal-200 rounded-full flex items-center justify-center">
                       <span className="text-teal-700 font-bold text-sm">
-                        {t.name.charAt(0)}
+                        {item.name.charAt(0)}
                       </span>
                     </div>
                     <div>
-                      <div className="font-semibold text-dark text-sm">{t.name}</div>
+                      <div className="font-semibold text-dark text-sm">{item.name}</div>
                       <div className="flex gap-0.5">
-                        {Array.from({ length: t.rating }).map((_, j) => (
+                        {Array.from({ length: item.rating }).map((_, j) => (
                           <FaStar key={j} className="text-yellow-400 text-xs" />
                         ))}
                       </div>
@@ -319,11 +308,10 @@ export default function Home() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <AnimateOnScroll>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">
-              Ready to Transform Your Smile?
+              {t("cta_title")}
             </h2>
             <p className="mt-4 text-teal-100 text-lg max-w-2xl mx-auto">
-              Take the first step towards a healthier, brighter smile. 
-              Fill in your details and Dr. Oshika will personally reach out to you.
+              {t("cta_description")}
             </p>
             <Link
               href="/contact"

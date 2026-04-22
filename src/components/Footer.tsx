@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { FaInstagram, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-dark text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -21,39 +25,39 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Your smile is our passion. Quality dental care with a gentle, patient-first approach.
+              {t("footer_tagline")}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold mb-4 text-teal-400">Quick Links</h4>
+            <h4 className="font-semibold mb-4 text-teal-400">{t("footer_quick_links")}</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-              <li><Link href="/about" className="hover:text-white transition-colors">About Dr. Oshika</Link></li>
-              <li><Link href="/services" className="hover:text-white transition-colors">Services</Link></li>
-              <li><Link href="/gallery" className="hover:text-white transition-colors">Before &amp; After</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+              <li><Link href="/" className="hover:text-white transition-colors">{t("footer_link_home")}</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">{t("footer_link_about")}</Link></li>
+              <li><Link href="/services" className="hover:text-white transition-colors">{t("footer_link_services")}</Link></li>
+              <li><Link href="/gallery" className="hover:text-white transition-colors">{t("footer_link_gallery")}</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">{t("footer_link_contact")}</Link></li>
             </ul>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="font-semibold mb-4 text-teal-400">Services</h4>
+            <h4 className="font-semibold mb-4 text-teal-400">{t("footer_services_title")}</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li>Root Canal Treatment</li>
-              <li>Teeth Cleaning &amp; Bleaching</li>
-              <li>Cosmetic Dentistry</li>
-              <li>Tooth Extraction</li>
-              <li>Kids Dentistry</li>
+              <li>{t("footer_svc_rct")}</li>
+              <li>{t("footer_svc_cleaning")}</li>
+              <li>{t("footer_svc_cosmetic")}</li>
+              <li>{t("footer_svc_extraction")}</li>
+              <li>{t("footer_svc_kids")}</li>
             </ul>
           </div>
 
           {/* Connect */}
           <div>
-            <h4 className="font-semibold mb-4 text-teal-400">Connect</h4>
+            <h4 className="font-semibold mb-4 text-teal-400">{t("footer_connect_title")}</h4>
             <p className="text-sm text-gray-400 mb-4">
-              Follow Dr. Oshika for dental tips and updates.
+              {t("footer_connect_desc")}
             </p>
             <div className="flex gap-3">
               <a
@@ -88,7 +92,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-500">
-          <p>&copy; {new Date().getFullYear()} Smiles By Oshika. All rights reserved.</p>
+          <p>{t("footer_copyright")}</p>
         </div>
       </div>
     </footer>

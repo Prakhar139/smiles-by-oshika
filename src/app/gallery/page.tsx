@@ -3,23 +3,25 @@
 import Link from "next/link";
 import Image from "next/image";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const cases = [
   {
     src: "/images/gallery/ba-case-1.jpg",
-    label: "Teeth Cleaning & Scaling",
+    labelKey: "gallery_case_1",
   },
   {
     src: "/images/gallery/ba-case-2.jpg",
-    label: "Dental Cleaning — 1st Sitting Results",
+    labelKey: "gallery_case_2",
   },
   {
     src: "/images/gallery/ba-case-3.jpg",
-    label: "Teeth Cleaning & Polishing",
+    labelKey: "gallery_case_3",
   },
 ];
 
 export default function GalleryPage() {
+  const { t } = useLanguage();
   return (
     <>
       {/* Page Header */}
@@ -27,14 +29,13 @@ export default function GalleryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateOnScroll className="text-center">
             <span className="inline-block bg-teal-100 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-              Results
+              {t("gallery_badge")}
             </span>
             <h1 className="text-4xl sm:text-5xl font-bold text-dark">
-              Before &amp; After <span className="text-teal-600">Gallery</span>
+              {t("gallery_title_1")} <span className="text-teal-600">{t("gallery_title_2")}</span>
             </h1>
             <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
-              See the transformations! Drag the slider to compare before and after results 
-              from real dental procedures.
+              {t("gallery_subtitle")}
             </p>
           </AnimateOnScroll>
         </div>
@@ -47,7 +48,7 @@ export default function GalleryPage() {
           <AnimateOnScroll>
             <div className="bg-teal-50 rounded-2xl p-6 mb-12 text-center">
               <p className="text-teal-700 text-sm">
-                Real before &amp; after results from actual dental procedures (shared with patient consent).
+                {t("gallery_consent_note")}
               </p>
             </div>
           </AnimateOnScroll>
@@ -57,16 +58,16 @@ export default function GalleryPage() {
               <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100">
                 <div className="grid grid-cols-3 gap-4">
                   {cases.map((c) => (
-                    <div key={c.label} className="relative">
+                    <div key={c.labelKey} className="relative">
                       <Image
                         src={c.src}
-                        alt={c.label}
+                        alt={t(c.labelKey)}
                         width={400}
                         height={500}
                         className="w-full h-[500px] object-cover"
                       />
                       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                        <h3 className="text-white text-sm font-semibold text-center">{c.label}</h3>
+                        <h3 className="text-white text-sm font-semibold text-center">{t(c.labelKey)}</h3>
                       </div>
                     </div>
                   ))}
@@ -82,11 +83,10 @@ export default function GalleryPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <AnimateOnScroll>
             <h2 className="text-3xl font-bold text-white">
-              Want Results Like These?
+              {t("gallery_cta_title")}
             </h2>
             <p className="mt-4 text-teal-100 text-lg">
-              Every smile transformation starts with a simple consultation. 
-              Let Dr. Oshika help you achieve the smile you deserve.
+              {t("gallery_cta_desc")}
             </p>
             <Link
               href="/contact"

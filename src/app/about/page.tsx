@@ -3,54 +3,56 @@
 import Image from "next/image";
 import Link from "next/link";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { FaGraduationCap, FaBriefcase, FaCertificate, FaHeart } from "react-icons/fa";
 
 const experience = [
   {
-    role: "Dentist",
+    roleKey: "role_dentist",
     clinic: "Dr. Kanchan's Dental Care Centre",
     location: "Shashtri Nagar, Delhi",
     period: "Feb 2026 – Present",
     current: true,
   },
   {
-    role: "Dentist",
+    roleKey: "role_dentist",
     clinic: "Gupta Multispeciality Dental Clinic",
     location: "Ashok Vihar, Delhi",
     period: "May 2025 – Jan 2026",
   },
   {
-    role: "Consultant Doctor",
+    roleKey: "role_consultant",
     clinic: "Ryan Skin & Hair Transplant Clinic",
     location: "Pitampura, New Delhi",
     period: "Apr 2024 – Oct 2024",
   },
   {
-    role: "Dentist",
+    roleKey: "role_dentist",
     clinic: "Mata Maya Devi Charitable Centre",
     location: "Dwarka Mor, New Delhi",
     period: "Sept 2023 – Mar 2024",
   },
   {
-    role: "Dental Staff",
+    roleKey: "role_dental_staff",
     clinic: "Dental Home Academy",
     location: "Janakpuri East, New Delhi",
     period: "Apr 2023 – Sept 2023",
   },
 ];
 
-const skills = [
-  "RCT (Anterior & Posterior)",
-  "Restorative Dentistry",
-  "Atraumatic Extraction",
-  "Treatment Planning",
-  "Patient Counselling",
-  "Esthetic Restoration",
-  "Teeth Cleaning & Bleaching",
-  "Handling Pediatric Patients",
+const skillKeys = [
+  "skill_rct",
+  "skill_restorative",
+  "skill_extraction",
+  "skill_planning",
+  "skill_counselling",
+  "skill_esthetic",
+  "skill_cleaning",
+  "skill_pediatric",
 ];
 
 export default function AboutPage() {
+  const { t } = useLanguage();
   return (
     <>
       {/* Page Header */}
@@ -58,14 +60,13 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateOnScroll className="text-center">
             <span className="inline-block bg-teal-100 text-teal-700 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-              About
+              {t("about_page_badge")}
             </span>
             <h1 className="text-4xl sm:text-5xl font-bold text-dark">
-              Meet <span className="text-teal-600">Dr. Oshika Rai</span>
+              {t("about_page_title_1")} <span className="text-teal-600">{t("about_page_title_2")}</span>
             </h1>
             <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
-              A passionate dental professional dedicated to providing the highest quality care 
-              with warmth and compassion.
+              {t("about_page_subtitle")}
             </p>
           </AnimateOnScroll>
         </div>
@@ -115,37 +116,30 @@ export default function AboutPage() {
             <AnimateOnScroll delay={0.2}>
               <div>
                 <h2 className="text-3xl font-bold text-dark mb-2">Dr. Oshika Rai</h2>
-                <p className="text-teal-600 font-medium text-lg mb-6">BDS — Dental Surgeon</p>
+                <p className="text-teal-600 font-medium text-lg mb-6">{t("about_designation")}</p>
                 
                 <div className="space-y-4 text-gray-600 leading-relaxed">
                   <p>
-                    Dr. Oshika Rai is a passionate dental professional committed to fostering patient 
-                    relationships and providing high-quality care in every scenario. With strong expertise 
-                    in patient assessment, problem-solving, and establishing patient comfort as a priority, 
-                    she has built a reputation for gentle and thorough dental care.
+                    {t("about_bio_1")}
                   </p>
                   <p>
-                    With experience across multiple clinics in Delhi NCR, Dr. Oshika has 
-                    developed comprehensive skills in root canal treatment, restorative dentistry, 
-                    cosmetic procedures, and pediatric dental care. She is well-versed with advanced 
-                    techniques including LASER-assisted procedures.
+                    {t("about_bio_2")}
                   </p>
                   <p>
-                    Her approach combines clinical excellence with genuine empathy — ensuring every 
-                    patient feels heard, comfortable, and confident in their treatment plan.
+                    {t("about_bio_3")}
                   </p>
                 </div>
 
                 {/* Skills */}
                 <div className="mt-8">
-                  <h3 className="text-lg font-semibold text-dark mb-4">Clinical Expertise</h3>
+                  <h3 className="text-lg font-semibold text-dark mb-4">{t("clinical_expertise_title")}</h3>
                   <div className="flex flex-wrap gap-2">
-                    {skills.map((skill) => (
+                    {skillKeys.map((key) => (
                       <span
-                        key={skill}
+                        key={key}
                         className="bg-teal-50 text-teal-700 px-3 py-1.5 rounded-full text-sm"
                       >
-                        {skill}
+                        {t(key)}
                       </span>
                     ))}
                   </div>
@@ -167,7 +161,7 @@ export default function AboutPage() {
       <section className="py-16 bg-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateOnScroll className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-dark">Education & Certifications</h2>
+            <h2 className="text-3xl font-bold text-dark">{t("education_title")}</h2>
           </AnimateOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -176,8 +170,8 @@ export default function AboutPage() {
                 <div className="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center mb-4">
                   <FaGraduationCap className="text-teal-600 text-xl" />
                 </div>
-                <h3 className="font-semibold text-dark text-lg">Bachelor of Dental Surgery</h3>
-                <p className="text-gray-500 mt-1">Rama Dental College, Kanpur</p>
+                <h3 className="font-semibold text-dark text-lg">{t("edu_bds")}</h3>
+                <p className="text-gray-500 mt-1">{t("edu_bds_college")}</p>
                 <p className="text-teal-600 text-sm mt-1">2017 – 2021</p>
               </div>
             </AnimateOnScroll>
@@ -187,8 +181,8 @@ export default function AboutPage() {
                 <div className="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center mb-4">
                   <FaBriefcase className="text-teal-600 text-xl" />
                 </div>
-                <h3 className="font-semibold text-dark text-lg">Dental Internship</h3>
-                <p className="text-gray-500 mt-1">Rama Dental College, Kanpur</p>
+                <h3 className="font-semibold text-dark text-lg">{t("edu_internship")}</h3>
+                <p className="text-gray-500 mt-1">{t("edu_bds_college")}</p>
                 <p className="text-teal-600 text-sm mt-1">2021 – 2022</p>
               </div>
             </AnimateOnScroll>
@@ -198,9 +192,9 @@ export default function AboutPage() {
                 <div className="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center mb-4">
                   <FaCertificate className="text-teal-600 text-xl" />
                 </div>
-                <h3 className="font-semibold text-dark text-lg">DCI Certifications</h3>
+                <h3 className="font-semibold text-dark text-lg">{t("edu_dci")}</h3>
                 <p className="text-gray-500 mt-1 text-sm">
-                  Early Childhood Caries • Magnification in Endodontics • Medical History & Implants
+                  {t("edu_dci_details")}
                 </p>
               </div>
             </AnimateOnScroll>
@@ -236,10 +230,10 @@ export default function AboutPage() {
                     {/* Content */}
                     <div className="pb-8">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-semibold text-dark">{exp.role}</h3>
+                        <h3 className="font-semibold text-dark">{t(exp.roleKey)}</h3>
                         {exp.current && (
                           <span className="bg-teal-100 text-teal-700 text-xs px-2 py-0.5 rounded-full">
-                            Current
+                            {t("experience_current")}
                           </span>
                         )}
                       </div>
@@ -292,34 +286,34 @@ export default function AboutPage() {
       <section className="py-16 bg-teal-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateOnScroll className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white">What Drives Dr. Oshika</h2>
+            <h2 className="text-3xl font-bold text-white">{t("values_title")}</h2>
           </AnimateOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
                 icon: FaHeart,
-                title: "Patient-First Approach",
-                desc: "Every treatment begins with understanding your needs and ensuring you feel comfortable and informed.",
+                titleKey: "value_patient_first_title",
+                descKey: "value_patient_first_desc",
               },
               {
                 icon: FaGraduationCap,
-                title: "Continuous Learning",
-                desc: "Staying updated with the latest dental techniques and technologies through conferences and certifications.",
+                titleKey: "value_learning_title",
+                descKey: "value_learning_desc",
               },
               {
                 icon: FaBriefcase,
-                title: "Clinical Excellence",
-                desc: "Bringing precision, care, and years of hands-on experience to every procedure.",
+                titleKey: "value_excellence_title",
+                descKey: "value_excellence_desc",
               },
             ].map((v, i) => (
-              <AnimateOnScroll key={v.title} delay={i * 0.15}>
+              <AnimateOnScroll key={v.titleKey} delay={i * 0.15}>
                 <div className="text-center text-white">
                   <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <v.icon className="text-2xl text-teal-200" />
                   </div>
-                  <h3 className="text-lg font-semibold">{v.title}</h3>
-                  <p className="mt-2 text-teal-100 text-sm leading-relaxed">{v.desc}</p>
+                  <h3 className="text-lg font-semibold">{t(v.titleKey)}</h3>
+                  <p className="mt-2 text-teal-100 text-sm leading-relaxed">{t(v.descKey)}</p>
                 </div>
               </AnimateOnScroll>
             ))}
